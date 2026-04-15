@@ -1,0 +1,16 @@
+[
+  {
+    "index": 0,
+    "timestamp": "2026-03-31 16:42:04.333408",
+    "data": "Genesis Block \u2014 Supply Chain Blockchain Initialized",
+    "previous_hash": "0",
+    "hash": "b5cfb71d6f70e504d31ff8c35dd509a327e095c89c2c72a12ad415d1794a9b62"
+  },
+  {
+    "index": 1,
+    "timestamp": "2026-03-31 17:19:28.744928",
+    "data": "<Transaction>\n  <Header>\n    <TransactionID>a1b6228e-9504-4f30-be97-05d0e1841f01</TransactionID>\n    <Type>REQUEST_PROTOTYPE</Type>\n    <FromUser>manufacturer1</FromUser>\n    <FromRole>Manufacturer</FromRole>\n    <ToRole>Customer</ToRole>\n    <Timestamp>2026-03-31 17:19:28.743556</Timestamp>\n  </Header>\n  <Body>\n    <MachineReference>12345678</MachineReference>\n    <Description>Its a 3D printing machine</Description>\n    <Status>PENDING</Status>\n  </Body>\n</Transaction>",
+    "previous_hash": "b5cfb71d6f70e504d31ff8c35dd509a327e095c89c2c72a12ad415d1794a9b62",
+    "hash": "7a6ef8742f59445f6f384fc9e414724e6ce2a009948797134284ecb11deb9a40"
+  }
+]

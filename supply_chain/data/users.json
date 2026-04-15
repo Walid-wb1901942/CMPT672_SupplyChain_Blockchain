@@ -1,0 +1,40 @@
+{
+  "users": [
+    {
+      "username": "customer1",
+      "password": "pass123",
+      "role": "Customer",
+      "name": "Alice Johnson"
+    },
+    {
+      "username": "manufacturer1",
+      "password": "pass123",
+      "role": "Manufacturer",
+      "name": "Bob Smith"
+    },
+    {
+      "username": "designer1",
+      "password": "pass123",
+      "role": "Designer",
+      "name": "Carol White"
+    },
+    {
+      "username": "supplier1",
+      "password": "pass123",
+      "role": "Supplier",
+      "name": "David Brown"
+    },
+    {
+      "username": "transporter1",
+      "password": "pass123",
+      "role": "Transporter",
+      "name": "Eve Davis"
+    },
+    {
+      "username": "warehouse1",
+      "password": "pass123",
+      "role": "Warehouse",
+      "name": "Frank Miller"
+    }
+  ]
+}
