@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Transaction>
+  <Header>
+    <TransactionID>bb3988dc-6d6b-49d1-af68-6feb49d5f6ad</TransactionID>
+    <Type>REQUEST_MACHINE</Type>
+    <FromUser>customer1</FromUser>
+    <FromRole>Customer</FromRole>
+    <ToRole>Manufacturer</ToRole>
+    <Timestamp>2026-04-20 15:54:11.908393</Timestamp>
+  </Header>
+  <Body>
+    <MachineType>cnc milling machine</MachineType>
+    <Quantity>1</Quantity>
+    <SpecialNotes />
+    <Status>PENDING</Status>
+  </Body>
+</Transaction>

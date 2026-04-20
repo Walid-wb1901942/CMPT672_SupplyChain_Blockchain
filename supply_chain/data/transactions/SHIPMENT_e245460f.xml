@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Transaction>
+  <Header>
+    <TransactionID>e245460f-5c3a-4564-a3f3-57172ec3597f</TransactionID>
+    <Type>CONFIRM_SHIPMENT</Type>
+    <FromUser>transporter1</FromUser>
+    <FromRole>Transporter</FromRole>
+    <ToRole>All</ToRole>
+    <Timestamp>2026-04-20 13:17:15.219735</Timestamp>
+  </Header>
+  <Body>
+    <RequestReference>994451f8-6f8e-45fe-ae2a-f71a858d9459</RequestReference>
+    <TrackingNumber>TRK-4F98C945</TrackingNumber>
+    <EstimatedArrival>2026-04-22</EstimatedArrival>
+    <Status>IN_TRANSIT</Status>
+  </Body>
+</Transaction>

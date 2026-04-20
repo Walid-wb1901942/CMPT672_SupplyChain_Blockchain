@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Transaction>
+  <Header>
+    <TransactionID>75e1e536-115d-4b65-af12-1b247af9a520</TransactionID>
+    <Type>SEND_DESIGN</Type>
+    <FromUser>designer1</FromUser>
+    <FromRole>Designer</FromRole>
+    <ToRole>Manufacturer</ToRole>
+    <Timestamp>2026-04-20 16:02:03.823207</Timestamp>
+  </Header>
+  <Body>
+    <RequestReference>bc6e71c4-f973-4358-859a-dd4032a08eef</RequestReference>
+    <BillOfMaterials>
+      <Part>
+        <PartName>steel frame</PartName>
+        <Quantity>1</Quantity>
+        <Material>steel</Material>
+      </Part>
+    </BillOfMaterials>
+    <CADNotes />
+    <Status>COMPLETED</Status>
+  </Body>
+</Transaction>

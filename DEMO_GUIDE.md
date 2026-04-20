@@ -130,10 +130,14 @@ Follow these steps in order to demonstrate the full supply chain workflow. Each 
 
 ### Step 11 — Warehouse Records Receipt
 
+The warehouse is the physical receiving point for in-transit goods. After the transporter confirms a shipment (Step 8), that shipment appears in the warehouse's queue with a tracking number and ETA. When the goods physically arrive, the warehouse logs the receipt and closes the chain of custody.
+
 1. Log out and log in as **warehouse1**
-2. Go to **Record Incoming Shipment**
-3. Enter cargo description, quantity, and storage location
-4. Submit the warehouse receipt
+2. Go to **Incoming Shipments** — confirm the in-transit shipment is listed with its tracking number
+3. Go to **Record Receipt**
+4. Select the in-transit shipment from the dropdown to link this receipt to it
+5. Enter cargo description, quantity, and storage location (e.g. `Bay A-12`)
+6. Submit — the shipment status updates to **STORED** on the blockchain, and a warehouse receipt block is added
 
 ### Step 12 — Verify the Blockchain
 

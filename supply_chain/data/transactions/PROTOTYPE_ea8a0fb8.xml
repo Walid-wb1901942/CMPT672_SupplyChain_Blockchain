@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Transaction>
+  <Header>
+    <TransactionID>ea8a0fb8-5650-4cad-9bbd-a607ba0c08df</TransactionID>
+    <Type>REQUEST_PROTOTYPE</Type>
+    <FromUser>manufacturer1</FromUser>
+    <FromRole>Manufacturer</FromRole>
+    <ToRole>Customer</ToRole>
+    <Timestamp>2026-04-20 16:02:37.034386</Timestamp>
+  </Header>
+  <Body>
+    <MachineReference>cnc machine</MachineReference>
+    <Description />
+    <Status>PENDING</Status>
+  </Body>
+</Transaction>

@@ -391,6 +391,17 @@ def show_design_document(doc_data: dict):
     )
 
 
+def _find_machine_image(machine_ref: str) -> str | None:
+    """Return the path to a matching machine image if one exists in assets/."""
+    keyword = machine_ref.lower().replace(" ", "_")
+    for stem in (keyword, "cnc_machine", "machine"):
+        for ext in ("png", "jpg", "jpeg", "webp"):
+            path = os.path.join("assets", f"{stem}.{ext}")
+            if os.path.exists(path):
+                return path
+    return None
+
+
 def show_request_list(requests: list, empty_msg: str = "No requests found."):
     if not requests:
         st.info(empty_msg)
@@ -593,6 +604,10 @@ def customer_dashboard():
                     if data.get("description"):
                         st.markdown(f"Description: {data['description']}")
 
+                    img_path = _find_machine_image(data.get("machine_ref", ""))
+                    if img_path:
+                        st.image(img_path, caption=data.get("machine_ref", "Prototype"), width=400)
+
                     col_a, col_r = st.columns(2)
                     if col_a.button("Approve", key=f"approve_{r['id']}", use_container_width=True):
                         update_request_status(r["id"], "COMPLETED",
@@ -765,6 +780,9 @@ def manufacturer_dashboard():
     # ── Tab 5: Send Prototype ───────────────────────────────────────────
     with tabs[4]:
         st.subheader("Send Prototype to Customer")
+        _proto_img = _find_machine_image("cnc_machine")
+        if _proto_img:
+            st.image(_proto_img, caption="CNC Machine Prototype", width=400)
         proto_opts = get_machine_options()
         with st.form("send_prototype_form"):
             if proto_opts:
@@ -794,7 +812,35 @@ def manufacturer_dashboard():
     # ── Tab 6: All Incoming ─────────────────────────────────────────────
     with tabs[5]:
         st.subheader("All Incoming Requests")
-        show_request_list(get_requests_for_role("Manufacturer"))
+        incoming = get_requests_for_role("Manufacturer")
+
+        acknowledgeable = [r for r in incoming
+                           if r["status"] == "PENDING"
+                           and r["type"] in ("SEND_DESIGN", "SEND_SUPPLY")]
+        rest = [r for r in incoming if r not in acknowledgeable]
+
+        if acknowledgeable:
+            st.markdown("#### Awaiting Acknowledgement")
+            for r in acknowledgeable:
+                short_id = r["id"][:8]
+                label = "Design + BOM" if r["type"] == "SEND_DESIGN" else "Supplies"
+                with st.container(border=True):
+                    st.markdown(f"**Incoming {label}** `{short_id}...` from **{r['from_user']}**")
+                    data = r.get("data", {})
+                    for k, v in data.items():
+                        st.markdown(f"- **{k}:** {v}")
+                    if st.button("Acknowledge Receipt", key=f"ack_{r['id']}", use_container_width=True):
+                        update_request_status(r["id"], "COMPLETED",
+                                              f"Acknowledged by {user['name']}")
+                        st.success(f"{label} acknowledged!")
+                        st.rerun()
+            st.markdown("---")
+
+        if rest:
+            st.markdown("#### All Requests")
+            show_request_list(rest)
+        elif not acknowledgeable:
+            st.info("No incoming requests.")
 
     # ── Tab 7: Blockchain ───────────────────────────────────────────────
     with tabs[6]:
@@ -1079,6 +1125,8 @@ def transporter_dashboard():
                                 user["username"], "Transporter", "All",
                                 {"request_ref": request_ref, "tracking": tracking_no, "eta": eta_str},
                                 path, block.index)
+                    update_request_status(rid, "IN_TRANSIT",
+                                          f"Shipment in transit. Tracking: {tracking_no}, ETA: {eta_str}")
                     req = find_request_by_prefix(request_ref[:8] if len(request_ref) > 8 else request_ref, "Transporter")
                     if req:
                         update_request_status(req["id"], "IN_TRANSIT",
@@ -1104,12 +1152,24 @@ def warehouse_dashboard():
 
     tabs = st.tabs([
         incoming_label,
+        "Record Receipt",
         "Warehouse Receipts",
         "Blockchain Ledger",
     ])
 
-    # ── Tab 1: Record Receipt ───────────────────────────────────────────
+    # ── Tab 1: In-Transit Shipments ─────────────────────────────────────
     with tabs[0]:
+        st.subheader("In-Transit Shipments Awaiting Receipt")
+        shipments = [r for r in get_all_requests()
+                     if r["type"] == "CONFIRM_SHIPMENT" and r["status"] == "IN_TRANSIT"]
+        if not shipments:
+            st.info("No shipments currently in transit.")
+        else:
+            for r in shipments:
+                show_request_card(r)
+
+    # ── Tab 2: Record Receipt ───────────────────────────────────────────
+    with tabs[1]:
         st.subheader("Record Incoming Shipment")
 
         in_transit = get_in_transit_shipments()
@@ -1148,19 +1208,32 @@ def warehouse_dashboard():
                                 user["username"], "Warehouse", "All",
                                 {"cargo": cargo, "quantity": quantity, "location": location},
                                 path, block.index)
+                    update_request_status(rid, "COMPLETED",
+                                          f"Goods stored at {location} by {user['name']}")
                     if selected_ship:
                         update_request_status(selected_ship["id"], "STORED",
                                               f"Received and stored by {user['name']} in {location}")
+                        # Also mark the corresponding CONFIRM_SHIPMENT as STORED
+                        confirm = next(
+                            (r for r in get_all_requests()
+                             if r["type"] == "CONFIRM_SHIPMENT"
+                             and r.get("data", {}).get("request_ref") == selected_ship["id"]),
+                            None,
+                        )
+                        if confirm:
+                            update_request_status(confirm["id"], "STORED",
+                                                  f"Received at warehouse — {location} by {user['name']}")
                     st.success(f"Warehouse receipt recorded!  Block #{block.index}")
+                    st.rerun()
 
-    # ── Tab 2: View Receipts ────────────────────────────────────────────
-    with tabs[1]:
+    # ── Tab 3: View Receipts ────────────────────────────────────────────
+    with tabs[2]:
         st.subheader("All Warehouse Receipts")
         receipts = [r for r in get_all_requests() if r["type"] == "WAREHOUSE_RECEIPT"]
         show_request_list(receipts, "No warehouse receipts found.")
 
-    # ── Tab 3: Blockchain ───────────────────────────────────────────────
-    with tabs[2]:
+    # ── Tab 4: Blockchain ───────────────────────────────────────────────
+    with tabs[3]:
         show_blockchain_viewer()
 
 

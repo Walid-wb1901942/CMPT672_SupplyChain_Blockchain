@@ -12,5 +12,103 @@
     "data": "<Transaction>\n  <Header>\n    <TransactionID>a1b6228e-9504-4f30-be97-05d0e1841f01</TransactionID>\n    <Type>REQUEST_PROTOTYPE</Type>\n    <FromUser>manufacturer1</FromUser>\n    <FromRole>Manufacturer</FromRole>\n    <ToRole>Customer</ToRole>\n    <Timestamp>2026-03-31 17:19:28.743556</Timestamp>\n  </Header>\n  <Body>\n    <MachineReference>12345678</MachineReference>\n    <Description>Its a 3D printing machine</Description>\n    <Status>PENDING</Status>\n  </Body>\n</Transaction>",
     "previous_hash": "b5cfb71d6f70e504d31ff8c35dd509a327e095c89c2c72a12ad415d1794a9b62",
     "hash": "7a6ef8742f59445f6f384fc9e414724e6ce2a009948797134284ecb11deb9a40"
+  },
+  {
+    "index": 2,
+    "timestamp": "2026-04-20 13:08:41.444156",
+    "data": "<Transaction>\n  <Header>\n    <TransactionID>c2e3076e-1949-427f-a6d0-09744fddaad7</TransactionID>\n    <Type>REQUEST_MACHINE</Type>\n    <FromUser>customer1</FromUser>\n    <FromRole>Customer</FromRole>\n    <ToRole>Manufacturer</ToRole>\n    <Timestamp>2026-04-20 13:08:41.442568</Timestamp>\n  </Header>\n  <Body>\n    <MachineType>CNC Machine</MachineType>\n    <Quantity>1</Quantity>\n    <SpecialNotes />\n    <Status>PENDING</Status>\n  </Body>\n</Transaction>",
+    "previous_hash": "7a6ef8742f59445f6f384fc9e414724e6ce2a009948797134284ecb11deb9a40",
+    "hash": "6918a91aa2204e6919fafc24c4e40ff5974a9e95b929ce45cb95c36eaf51627d"
+  },
+  {
+    "index": 3,
+    "timestamp": "2026-04-20 13:10:19.579635",
+    "data": "<Transaction>\n  <Header>\n    <TransactionID>b4058c21-6243-4214-a034-a19e7d527156</TransactionID>\n    <Type>REQUEST_DESIGN</Type>\n    <FromUser>manufacturer1</FromUser>\n    <FromRole>Manufacturer</FromRole>\n    <ToRole>Designer</ToRole>\n    <Timestamp>2026-04-20 13:10:19.578681</Timestamp>\n  </Header>\n  <Body>\n    <MachineReference>CNC Machine</MachineReference>\n    <Specifications />\n    <Status>PENDING</Status>\n  </Body>\n</Transaction>",
+    "previous_hash": "6918a91aa2204e6919fafc24c4e40ff5974a9e95b929ce45cb95c36eaf51627d",
+    "hash": "af593142720960ff4587b68895fc9575bc919f51e440921fceb8bfbf6b6e1c17"
+  },
+  {
+    "index": 4,
+    "timestamp": "2026-04-20 13:13:09.798485",
+    "data": "<Transaction>\n  <Header>\n    <TransactionID>28c5cffb-0463-4e92-b9dc-50fd143ff2a2</TransactionID>\n    <Type>SEND_DESIGN</Type>\n    <FromUser>designer1</FromUser>\n    <FromRole>Designer</FromRole>\n    <ToRole>Manufacturer</ToRole>\n    <Timestamp>2026-04-20 13:13:09.797539</Timestamp>\n  </Header>\n  <Body>\n    <RequestReference>b4058c21-6243-4214-a034-a19e7d527156</RequestReference>\n    <BillOfMaterials>\n      <Part>\n        <PartName>steel frame</PartName>\n        <Quantity>2</Quantity>\n        <Material>steel</Material>\n      </Part>\n    </BillOfMaterials>\n    <CADNotes />\n    <Status>COMPLETED</Status>\n  </Body>\n</Transaction>",
+    "previous_hash": "af593142720960ff4587b68895fc9575bc919f51e440921fceb8bfbf6b6e1c17",
+    "hash": "6f8c09ab8d2c310d08fa255f64555349d58e6e96321f9db2a7f26448a4d61d33"
+  },
+  {
+    "index": 5,
+    "timestamp": "2026-04-20 13:15:00.555399",
+    "data": "<Transaction>\n  <Header>\n    <TransactionID>fbd9d531-3973-4b4f-b374-4cd48a9b43d8</TransactionID>\n    <Type>REQUEST_SUPPLY</Type>\n    <FromUser>manufacturer1</FromUser>\n    <FromRole>Manufacturer</FromRole>\n    <ToRole>Supplier</ToRole>\n    <Timestamp>2026-04-20 13:15:00.554297</Timestamp>\n  </Header>\n  <Body>\n    <MachineReference>CNC Machine</MachineReference>\n    <RequestedParts>\n      <Part>\n        <PartName>steel frame</PartName>\n        <Quantity>2</Quantity>\n      </Part>\n    </RequestedParts>\n    <Status>PENDING</Status>\n  </Body>\n</Transaction>",
+    "previous_hash": "6f8c09ab8d2c310d08fa255f64555349d58e6e96321f9db2a7f26448a4d61d33",
+    "hash": "d78116a648ba72b60423632be8200d608b0c85903195fc32edc7ada0ca25b363"
+  },
+  {
+    "index": 6,
+    "timestamp": "2026-04-20 13:15:37.347229",
+    "data": "<Transaction>\n  <Header>\n    <TransactionID>431e43c7-cc21-40b6-bc65-70213dfbe46c</TransactionID>\n    <Type>SEND_SUPPLY</Type>\n    <FromUser>supplier1</FromUser>\n    <FromRole>Supplier</FromRole>\n    <ToRole>Manufacturer</ToRole>\n    <Timestamp>2026-04-20 13:15:37.346064</Timestamp>\n  </Header>\n  <Body>\n    <RequestReference>fbd9d531-3973-4b4f-b374-4cd48a9b43d8</RequestReference>\n    <PartsSent>\n      <Part>\n        <PartName>steel frame</PartName>\n        <Quantity>2</Quantity>\n        <InvoiceNumber>INV-422E0B</InvoiceNumber>\n      </Part>\n    </PartsSent>\n    <Status>DISPATCHED</Status>\n  </Body>\n</Transaction>",
+    "previous_hash": "d78116a648ba72b60423632be8200d608b0c85903195fc32edc7ada0ca25b363",
+    "hash": "2f0d551997f2519534032ee578c8a56709e12538ec9f84229527dce8e8ef07fa"
+  },
+  {
+    "index": 7,
+    "timestamp": "2026-04-20 13:16:42.514564",
+    "data": "<Transaction>\n  <Header>\n    <TransactionID>994451f8-6f8e-45fe-ae2a-f71a858d9459</TransactionID>\n    <Type>REQUEST_TRANSPORTATION</Type>\n    <FromUser>supplier1</FromUser>\n    <FromRole>Supplier</FromRole>\n    <ToRole>Transporter</ToRole>\n    <Timestamp>2026-04-20 13:16:42.513082</Timestamp>\n  </Header>\n  <Body>\n    <CargoDescription>2 steel frames</CargoDescription>\n    <Origin>warehoouse</Origin>\n    <Destination>manufacturer</Destination>\n    <ShippingConditions />\n    <Status>PENDING</Status>\n  </Body>\n</Transaction>",
+    "previous_hash": "2f0d551997f2519534032ee578c8a56709e12538ec9f84229527dce8e8ef07fa",
+    "hash": "482a49de7233e943e99cfcf51768b8cb1f7435a71f484fcd4f80d509bc276323"
+  },
+  {
+    "index": 8,
+    "timestamp": "2026-04-20 13:17:15.220933",
+    "data": "<Transaction>\n  <Header>\n    <TransactionID>e245460f-5c3a-4564-a3f3-57172ec3597f</TransactionID>\n    <Type>CONFIRM_SHIPMENT</Type>\n    <FromUser>transporter1</FromUser>\n    <FromRole>Transporter</FromRole>\n    <ToRole>All</ToRole>\n    <Timestamp>2026-04-20 13:17:15.219735</Timestamp>\n  </Header>\n  <Body>\n    <RequestReference>994451f8-6f8e-45fe-ae2a-f71a858d9459</RequestReference>\n    <TrackingNumber>TRK-4F98C945</TrackingNumber>\n    <EstimatedArrival>2026-04-22</EstimatedArrival>\n    <Status>IN_TRANSIT</Status>\n  </Body>\n</Transaction>",
+    "previous_hash": "482a49de7233e943e99cfcf51768b8cb1f7435a71f484fcd4f80d509bc276323",
+    "hash": "9a421d9fff183c824364016b75bec285cd5ac4559e8a8e44c17c38a6505717f2"
+  },
+  {
+    "index": 9,
+    "timestamp": "2026-04-20 13:17:59.875011",
+    "data": "<Transaction>\n  <Header>\n    <TransactionID>9833144c-e6a9-4f64-8513-cdd8ca646977</TransactionID>\n    <Type>REQUEST_PROTOTYPE</Type>\n    <FromUser>manufacturer1</FromUser>\n    <FromRole>Manufacturer</FromRole>\n    <ToRole>Customer</ToRole>\n    <Timestamp>2026-04-20 13:17:59.873833</Timestamp>\n  </Header>\n  <Body>\n    <MachineReference>CNC Machine</MachineReference>\n    <Description />\n    <Status>PENDING</Status>\n  </Body>\n</Transaction>",
+    "previous_hash": "9a421d9fff183c824364016b75bec285cd5ac4559e8a8e44c17c38a6505717f2",
+    "hash": "31aa758f144aa4973b8eed6c2b22c5af7ab6bbfe482c69263c090ce4de8a94a7"
+  },
+  {
+    "index": 10,
+    "timestamp": "2026-04-20 13:20:12.085647",
+    "data": "<Transaction>\n  <Header>\n    <TransactionID>58cfac2d-c494-455e-8f47-03ff3831542d</TransactionID>\n    <Type>WAREHOUSE_RECEIPT</Type>\n    <FromUser>warehouse1</FromUser>\n    <FromRole>Warehouse</FromRole>\n    <ToRole>All</ToRole>\n    <Timestamp>2026-04-20 13:20:12.084549</Timestamp>\n  </Header>\n  <Body>\n    <Cargo>CNC Machine</Cargo>\n    <Quantity>10</Quantity>\n    <StorageLocation>Bay A-13</StorageLocation>\n    <ReceiptNumber>WH-CFFD97</ReceiptNumber>\n    <Status>STORED</Status>\n  </Body>\n</Transaction>",
+    "previous_hash": "31aa758f144aa4973b8eed6c2b22c5af7ab6bbfe482c69263c090ce4de8a94a7",
+    "hash": "7e958111f3a25b3e81e08a3187304cdd9c33c85ec1af322e582477df88f38d66"
+  },
+  {
+    "index": 11,
+    "timestamp": "2026-04-20 15:54:11.909471",
+    "data": "<Transaction>\n  <Header>\n    <TransactionID>bb3988dc-6d6b-49d1-af68-6feb49d5f6ad</TransactionID>\n    <Type>REQUEST_MACHINE</Type>\n    <FromUser>customer1</FromUser>\n    <FromRole>Customer</FromRole>\n    <ToRole>Manufacturer</ToRole>\n    <Timestamp>2026-04-20 15:54:11.908393</Timestamp>\n  </Header>\n  <Body>\n    <MachineType>cnc milling machine</MachineType>\n    <Quantity>1</Quantity>\n    <SpecialNotes />\n    <Status>PENDING</Status>\n  </Body>\n</Transaction>",
+    "previous_hash": "7e958111f3a25b3e81e08a3187304cdd9c33c85ec1af322e582477df88f38d66",
+    "hash": "482ed9b0550df0a0ceb267a2852b2c0d1369a3a2a702948b4b016fd263092fa1"
+  },
+  {
+    "index": 12,
+    "timestamp": "2026-04-20 16:01:42.085671",
+    "data": "<Transaction>\n  <Header>\n    <TransactionID>bc6e71c4-f973-4358-859a-dd4032a08eef</TransactionID>\n    <Type>REQUEST_DESIGN</Type>\n    <FromUser>manufacturer1</FromUser>\n    <FromRole>Manufacturer</FromRole>\n    <ToRole>Designer</ToRole>\n    <Timestamp>2026-04-20 16:01:42.084427</Timestamp>\n  </Header>\n  <Body>\n    <MachineReference>cnc machine</MachineReference>\n    <Specifications />\n    <Status>PENDING</Status>\n  </Body>\n</Transaction>",
+    "previous_hash": "482ed9b0550df0a0ceb267a2852b2c0d1369a3a2a702948b4b016fd263092fa1",
+    "hash": "44e52a888ae77af6ec5d1d843f8dd12c9e6ee59d10e999a3d0283aad59705202"
+  },
+  {
+    "index": 13,
+    "timestamp": "2026-04-20 16:02:03.824390",
+    "data": "<Transaction>\n  <Header>\n    <TransactionID>75e1e536-115d-4b65-af12-1b247af9a520</TransactionID>\n    <Type>SEND_DESIGN</Type>\n    <FromUser>designer1</FromUser>\n    <FromRole>Designer</FromRole>\n    <ToRole>Manufacturer</ToRole>\n    <Timestamp>2026-04-20 16:02:03.823207</Timestamp>\n  </Header>\n  <Body>\n    <RequestReference>bc6e71c4-f973-4358-859a-dd4032a08eef</RequestReference>\n    <BillOfMaterials>\n      <Part>\n        <PartName>steel frame</PartName>\n        <Quantity>1</Quantity>\n        <Material>steel</Material>\n      </Part>\n    </BillOfMaterials>\n    <CADNotes />\n    <Status>COMPLETED</Status>\n  </Body>\n</Transaction>",
+    "previous_hash": "44e52a888ae77af6ec5d1d843f8dd12c9e6ee59d10e999a3d0283aad59705202",
+    "hash": "6d8fa43f3611ac756c492ffe6b8b1440df3bcc7dedd2178ebd8c523bb0f3525a"
+  },
+  {
+    "index": 14,
+    "timestamp": "2026-04-20 16:02:37.036066",
+    "data": "<Transaction>\n  <Header>\n    <TransactionID>ea8a0fb8-5650-4cad-9bbd-a607ba0c08df</TransactionID>\n    <Type>REQUEST_PROTOTYPE</Type>\n    <FromUser>manufacturer1</FromUser>\n    <FromRole>Manufacturer</FromRole>\n    <ToRole>Customer</ToRole>\n    <Timestamp>2026-04-20 16:02:37.034386</Timestamp>\n  </Header>\n  <Body>\n    <MachineReference>cnc machine</MachineReference>\n    <Description />\n    <Status>PENDING</Status>\n  </Body>\n</Transaction>",
+    "previous_hash": "6d8fa43f3611ac756c492ffe6b8b1440df3bcc7dedd2178ebd8c523bb0f3525a",
+    "hash": "9c6da55d2edb3b6fd45298698a0e9063be46089e30a8a7a11a03e5a69edcd10d"
+  },
+  {
+    "index": 15,
+    "timestamp": "2026-04-20 16:05:06.557872",
+    "data": "<Transaction>\n  <Header>\n    <TransactionID>cfce3462-9759-454d-b308-651cbcc0d58f</TransactionID>\n    <Type>REQUEST_MACHINE</Type>\n    <FromUser>customer1</FromUser>\n    <FromRole>Customer</FromRole>\n    <ToRole>Manufacturer</ToRole>\n    <Timestamp>2026-04-20 16:05:06.557185</Timestamp>\n  </Header>\n  <Body>\n    <MachineType>cnc machine</MachineType>\n    <Quantity>1</Quantity>\n    <SpecialNotes />\n    <Status>PENDING</Status>\n  </Body>\n</Transaction>",
+    "previous_hash": "9c6da55d2edb3b6fd45298698a0e9063be46089e30a8a7a11a03e5a69edcd10d",
+    "hash": "58b5b78e00f57bd29640c57a38b65ec3d26febaf6ed9d8a5e151b7ab6e76e4ce"
   }
 ]

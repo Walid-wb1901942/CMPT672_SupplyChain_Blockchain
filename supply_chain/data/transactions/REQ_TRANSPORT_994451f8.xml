@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Transaction>
+  <Header>
+    <TransactionID>994451f8-6f8e-45fe-ae2a-f71a858d9459</TransactionID>
+    <Type>REQUEST_TRANSPORTATION</Type>
+    <FromUser>supplier1</FromUser>
+    <FromRole>Supplier</FromRole>
+    <ToRole>Transporter</ToRole>
+    <Timestamp>2026-04-20 13:16:42.513082</Timestamp>
+  </Header>
+  <Body>
+    <CargoDescription>2 steel frames</CargoDescription>
+    <Origin>warehoouse</Origin>
+    <Destination>manufacturer</Destination>
+    <ShippingConditions />
+    <Status>PENDING</Status>
+  </Body>
+</Transaction>

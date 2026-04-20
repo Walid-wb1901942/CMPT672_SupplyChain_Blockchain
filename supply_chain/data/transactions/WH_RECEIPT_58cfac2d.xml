@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Transaction>
+  <Header>
+    <TransactionID>58cfac2d-c494-455e-8f47-03ff3831542d</TransactionID>
+    <Type>WAREHOUSE_RECEIPT</Type>
+    <FromUser>warehouse1</FromUser>
+    <FromRole>Warehouse</FromRole>
+    <ToRole>All</ToRole>
+    <Timestamp>2026-04-20 13:20:12.084549</Timestamp>
+  </Header>
+  <Body>
+    <Cargo>CNC Machine</Cargo>
+    <Quantity>10</Quantity>
+    <StorageLocation>Bay A-13</StorageLocation>
+    <ReceiptNumber>WH-CFFD97</ReceiptNumber>
+    <Status>STORED</Status>
+  </Body>
+</Transaction>

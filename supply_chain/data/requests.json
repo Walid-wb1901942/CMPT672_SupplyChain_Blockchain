@@ -21,6 +21,317 @@
           "timestamp": "2026-03-31 17:20:09.395885"
         }
       ]
+    },
+    {
+      "id": "c2e3076e-1949-427f-a6d0-09744fddaad7",
+      "type": "REQUEST_MACHINE",
+      "from_user": "customer1",
+      "from_role": "Customer",
+      "to_role": "Manufacturer",
+      "status": "ACCEPTED",
+      "created_at": "2026-04-20 13:08:41.445975",
+      "updated_at": "2026-04-20 13:09:11.745062",
+      "data": {
+        "machine_type": "CNC Machine",
+        "quantity": "1",
+        "notes": ""
+      },
+      "xml_path": "data\\transactions\\REQ_MACHINE_c2e3076e.xml",
+      "block_index": 2,
+      "responses": [
+        {
+          "note": "Accepted by Bob Smith",
+          "timestamp": "2026-04-20 13:09:11.745069"
+        }
+      ]
+    },
+    {
+      "id": "b4058c21-6243-4214-a034-a19e7d527156",
+      "type": "REQUEST_DESIGN",
+      "from_user": "manufacturer1",
+      "from_role": "Manufacturer",
+      "to_role": "Designer",
+      "status": "COMPLETED",
+      "created_at": "2026-04-20 13:10:19.581063",
+      "updated_at": "2026-04-20 13:13:09.808753",
+      "data": {
+        "machine_ref": "CNC Machine",
+        "specs": ""
+      },
+      "xml_path": "data\\transactions\\REQ_DESIGN_b4058c21.xml",
+      "block_index": 3,
+      "responses": [
+        {
+          "note": "Design sent by Carol White",
+          "timestamp": "2026-04-20 13:13:09.808759"
+        }
+      ]
+    },
+    {
+      "id": "28c5cffb-0463-4e92-b9dc-50fd143ff2a2",
+      "type": "SEND_DESIGN",
+      "from_user": "designer1",
+      "from_role": "Designer",
+      "to_role": "Manufacturer",
+      "status": "COMPLETED",
+      "created_at": "2026-04-20 13:13:09.799845",
+      "updated_at": "2026-04-20 16:03:23.489982",
+      "data": {
+        "request_ref": "b4058c21-6243-4214-a034-a19e7d527156",
+        "bom_items": 1,
+        "cad_notes": ""
+      },
+      "xml_path": "data\\transactions\\DESIGN_RESP_28c5cffb.xml",
+      "block_index": 4,
+      "responses": [
+        {
+          "note": "Acknowledged by Bob Smith",
+          "timestamp": "2026-04-20 16:03:23.489991"
+        }
+      ]
+    },
+    {
+      "id": "fbd9d531-3973-4b4f-b374-4cd48a9b43d8",
+      "type": "REQUEST_SUPPLY",
+      "from_user": "manufacturer1",
+      "from_role": "Manufacturer",
+      "to_role": "Supplier",
+      "status": "COMPLETED",
+      "created_at": "2026-04-20 13:15:00.557140",
+      "updated_at": "2026-04-20 13:15:37.357894",
+      "data": {
+        "machine_ref": "CNC Machine",
+        "parts": [
+          {
+            "name": "steel frame",
+            "quantity": "2"
+          }
+        ]
+      },
+      "xml_path": "data\\transactions\\REQ_SUPPLY_fbd9d531.xml",
+      "block_index": 5,
+      "responses": [
+        {
+          "note": "Supplies dispatched by David Brown",
+          "timestamp": "2026-04-20 13:15:37.357902"
+        }
+      ]
+    },
+    {
+      "id": "431e43c7-cc21-40b6-bc65-70213dfbe46c",
+      "type": "SEND_SUPPLY",
+      "from_user": "supplier1",
+      "from_role": "Supplier",
+      "to_role": "Manufacturer",
+      "status": "COMPLETED",
+      "created_at": "2026-04-20 13:15:37.348589",
+      "updated_at": "2026-04-20 16:03:24.197628",
+      "data": {
+        "request_ref": "fbd9d531-3973-4b4f-b374-4cd48a9b43d8",
+        "parts_sent": [
+          {
+            "name": "steel frame",
+            "quantity": "2"
+          }
+        ]
+      },
+      "xml_path": "data\\transactions\\SUPPLY_RESP_431e43c7.xml",
+      "block_index": 6,
+      "responses": [
+        {
+          "note": "Acknowledged by Bob Smith",
+          "timestamp": "2026-04-20 16:03:24.197635"
+        }
+      ]
+    },
+    {
+      "id": "994451f8-6f8e-45fe-ae2a-f71a858d9459",
+      "type": "REQUEST_TRANSPORTATION",
+      "from_user": "supplier1",
+      "from_role": "Supplier",
+      "to_role": "Transporter",
+      "status": "IN_TRANSIT",
+      "created_at": "2026-04-20 13:16:42.516126",
+      "updated_at": "2026-04-20 13:17:15.231741",
+      "data": {
+        "cargo": "2 steel frames",
+        "origin": "warehoouse",
+        "destination": "manufacturer"
+      },
+      "xml_path": "data\\transactions\\REQ_TRANSPORT_994451f8.xml",
+      "block_index": 7,
+      "responses": [
+        {
+          "note": "Shipment confirmed by Eve Davis. Tracking: TRK-4F98C945, ETA: 2026-04-22",
+          "timestamp": "2026-04-20 13:17:15.231749"
+        }
+      ]
+    },
+    {
+      "id": "e245460f-5c3a-4564-a3f3-57172ec3597f",
+      "type": "CONFIRM_SHIPMENT",
+      "from_user": "transporter1",
+      "from_role": "Transporter",
+      "to_role": "All",
+      "status": "IN_TRANSIT",
+      "created_at": "2026-04-20 13:17:15.222430",
+      "updated_at": "2026-04-20 13:17:15.222435",
+      "data": {
+        "request_ref": "994451f8-6f8e-45fe-ae2a-f71a858d9459",
+        "tracking": "TRK-4F98C945",
+        "eta": "2026-04-22"
+      },
+      "xml_path": "data\\transactions\\SHIPMENT_e245460f.xml",
+      "block_index": 8,
+      "responses": []
+    },
+    {
+      "id": "9833144c-e6a9-4f64-8513-cdd8ca646977",
+      "type": "REQUEST_PROTOTYPE",
+      "from_user": "manufacturer1",
+      "from_role": "Manufacturer",
+      "to_role": "Customer",
+      "status": "COMPLETED",
+      "created_at": "2026-04-20 13:17:59.877543",
+      "updated_at": "2026-04-20 13:19:01.350458",
+      "data": {
+        "machine_ref": "CNC Machine",
+        "description": ""
+      },
+      "xml_path": "data\\transactions\\PROTOTYPE_9833144c.xml",
+      "block_index": 9,
+      "responses": [
+        {
+          "note": "Prototype approved by Alice Johnson",
+          "timestamp": "2026-04-20 13:19:01.350468"
+        }
+      ]
+    },
+    {
+      "id": "58cfac2d-c494-455e-8f47-03ff3831542d",
+      "type": "WAREHOUSE_RECEIPT",
+      "from_user": "warehouse1",
+      "from_role": "Warehouse",
+      "to_role": "All",
+      "status": "COMPLETED",
+      "created_at": "2026-04-20 13:20:12.087256",
+      "updated_at": "2026-04-20 13:20:12.087260",
+      "data": {
+        "cargo": "CNC Machine",
+        "quantity": "10",
+        "location": "Bay A-13"
+      },
+      "xml_path": "data\\transactions\\WH_RECEIPT_58cfac2d.xml",
+      "block_index": 10,
+      "responses": []
+    },
+    {
+      "id": "bb3988dc-6d6b-49d1-af68-6feb49d5f6ad",
+      "type": "REQUEST_MACHINE",
+      "from_user": "customer1",
+      "from_role": "Customer",
+      "to_role": "Manufacturer",
+      "status": "ACCEPTED",
+      "created_at": "2026-04-20 15:54:11.911682",
+      "updated_at": "2026-04-20 16:01:34.573180",
+      "data": {
+        "machine_type": "cnc milling machine",
+        "quantity": "1",
+        "notes": ""
+      },
+      "xml_path": "data\\transactions\\REQ_MACHINE_bb3988dc.xml",
+      "block_index": 11,
+      "responses": [
+        {
+          "note": "Accepted by Bob Smith",
+          "timestamp": "2026-04-20 16:01:34.573190"
+        }
+      ]
+    },
+    {
+      "id": "bc6e71c4-f973-4358-859a-dd4032a08eef",
+      "type": "REQUEST_DESIGN",
+      "from_user": "manufacturer1",
+      "from_role": "Manufacturer",
+      "to_role": "Designer",
+      "status": "COMPLETED",
+      "created_at": "2026-04-20 16:01:42.087176",
+      "updated_at": "2026-04-20 16:02:03.836069",
+      "data": {
+        "machine_ref": "cnc machine",
+        "specs": ""
+      },
+      "xml_path": "data\\transactions\\REQ_DESIGN_bc6e71c4.xml",
+      "block_index": 12,
+      "responses": [
+        {
+          "note": "Design sent by Carol White",
+          "timestamp": "2026-04-20 16:02:03.836078"
+        }
+      ]
+    },
+    {
+      "id": "75e1e536-115d-4b65-af12-1b247af9a520",
+      "type": "SEND_DESIGN",
+      "from_user": "designer1",
+      "from_role": "Designer",
+      "to_role": "Manufacturer",
+      "status": "COMPLETED",
+      "created_at": "2026-04-20 16:02:03.826437",
+      "updated_at": "2026-04-20 16:03:22.410171",
+      "data": {
+        "request_ref": "bc6e71c4-f973-4358-859a-dd4032a08eef",
+        "bom_items": 1,
+        "cad_notes": ""
+      },
+      "xml_path": "data\\transactions\\DESIGN_RESP_75e1e536.xml",
+      "block_index": 13,
+      "responses": [
+        {
+          "note": "Acknowledged by Bob Smith",
+          "timestamp": "2026-04-20 16:03:22.410179"
+        }
+      ]
+    },
+    {
+      "id": "ea8a0fb8-5650-4cad-9bbd-a607ba0c08df",
+      "type": "REQUEST_PROTOTYPE",
+      "from_user": "manufacturer1",
+      "from_role": "Manufacturer",
+      "to_role": "Customer",
+      "status": "COMPLETED",
+      "created_at": "2026-04-20 16:02:37.038785",
+      "updated_at": "2026-04-20 16:02:58.820237",
+      "data": {
+        "machine_ref": "cnc machine",
+        "description": ""
+      },
+      "xml_path": "data\\transactions\\PROTOTYPE_ea8a0fb8.xml",
+      "block_index": 14,
+      "responses": [
+        {
+          "note": "Prototype approved by Alice Johnson",
+          "timestamp": "2026-04-20 16:02:58.820244"
+        }
+      ]
+    },
+    {
+      "id": "cfce3462-9759-454d-b308-651cbcc0d58f",
+      "type": "REQUEST_MACHINE",
+      "from_user": "customer1",
+      "from_role": "Customer",
+      "to_role": "Manufacturer",
+      "status": "PENDING",
+      "created_at": "2026-04-20 16:05:06.559596",
+      "updated_at": "2026-04-20 16:05:06.559600",
+      "data": {
+        "machine_type": "cnc machine",
+        "quantity": "1",
+        "notes": ""
+      },
+      "xml_path": "data\\transactions\\REQ_MACHINE_cfce3462.xml",
+      "block_index": 15,
+      "responses": []
     }
   ]
 }
