@@ -286,6 +286,7 @@ def show_design_document(doc_data: dict):
             padding: 1.5rem 2rem;
             background: linear-gradient(135deg, #f5f0ff, #ede4ff);
             margin: 1rem 0;
+            color: #1a1a1a;
         ">
             <div style="text-align:center; border-bottom: 2px solid #8E44AD; padding-bottom: 0.8rem; margin-bottom: 1rem;">
                 <h2 style="margin:0; color:#8E44AD;">DESIGN DOCUMENT</h2>
@@ -324,6 +325,7 @@ def show_design_document(doc_data: dict):
                 padding: 1rem 1.5rem;
                 background: #fafafa;
                 margin-bottom: 1rem;
+                color: #1a1a1a;
             ">
                 <h4 style="margin:0 0 0.5rem 0; color:#8E44AD;">CAD / Conceptual Notes</h4>
                 <p style="margin:0;">{doc_data['cad_notes']}</p>
@@ -338,7 +340,7 @@ def show_design_document(doc_data: dict):
         rows_html = ""
         for i, item in enumerate(bom, 1):
             rows_html += f"""
-            <tr style="background:{'#f9f4ff' if i % 2 == 0 else 'white'};">
+            <tr style="background:{'#f9f4ff' if i % 2 == 0 else 'white'}; color:#1a1a1a;">
                 <td style="padding:6px 12px; border:1px solid #ddd; text-align:center;">{i}</td>
                 <td style="padding:6px 12px; border:1px solid #ddd;">{item['name']}</td>
                 <td style="padding:6px 12px; border:1px solid #ddd; text-align:center;">{item['quantity']}</td>
@@ -353,6 +355,7 @@ def show_design_document(doc_data: dict):
                 padding: 1rem 1.5rem;
                 background: #fafafa;
                 margin-bottom: 1rem;
+                color: #1a1a1a;
             ">
                 <h4 style="margin:0 0 0.5rem 0; color:#8E44AD;">Bill of Materials ({len(bom)} items)</h4>
                 <table style="width:100%; border-collapse:collapse;">
