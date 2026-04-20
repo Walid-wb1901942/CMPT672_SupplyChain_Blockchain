@@ -431,7 +431,7 @@ def login_page():
         with st.form("login_form"):
             username = st.text_input("Username")
             password = st.text_input("Password", type="password")
-            submitted = st.form_submit_button("Login", use_container_width=True)
+            submitted = st.form_submit_button("Login", width='stretch')
 
             if submitted:
                 if not username or not password:
@@ -472,7 +472,7 @@ def login_page():
         )
         confirm = st.checkbox("I understand this is destructive and cannot be undone.",
                               key="reset_confirm")
-        if st.button("Reset Demo", disabled=not confirm, use_container_width=True):
+        if st.button("Reset Demo", disabled=not confirm, width='stretch'):
             reset_demo()
             st.success("Demo has been reset. A fresh Genesis block will be created on next action.")
             st.rerun()
@@ -510,7 +510,7 @@ def render_sidebar():
 
     st.sidebar.markdown("---")
 
-    if st.sidebar.button("Logout", use_container_width=True):
+    if st.sidebar.button("Logout", width='stretch'):
         st.session_state.user = None
         st.rerun()
 
@@ -542,7 +542,7 @@ def customer_dashboard():
             machine_type = st.text_input("Machine Type", placeholder="e.g. CNC Milling Machine")
             quantity = st.number_input("Quantity", min_value=1, value=1)
             notes = st.text_area("Special Notes (optional)", placeholder="Any special requirements...")
-            submitted = st.form_submit_button("Submit Request", use_container_width=True)
+            submitted = st.form_submit_button("Submit Request", width='stretch')
 
             if submitted:
                 if not machine_type:
@@ -570,7 +570,7 @@ def customer_dashboard():
                 st.warning("You have no accepted machine orders to reference yet.")
                 machine_ref = ""
             description = st.text_area("Description / Notes (optional)")
-            submitted = st.form_submit_button("Request Prototype", use_container_width=True)
+            submitted = st.form_submit_button("Request Prototype", width='stretch')
 
             if submitted:
                 if not machine_ref:
@@ -609,12 +609,12 @@ def customer_dashboard():
                         st.image(img_path, caption=data.get("machine_ref", "Prototype"), width=400)
 
                     col_a, col_r = st.columns(2)
-                    if col_a.button("Approve", key=f"approve_{r['id']}", use_container_width=True):
+                    if col_a.button("Approve", key=f"approve_{r['id']}", width='stretch'):
                         update_request_status(r["id"], "COMPLETED",
                                               f"Prototype approved by {user['name']}")
                         st.success("Prototype approved!")
                         st.rerun()
-                    if col_r.button("Reject", key=f"reject_{r['id']}", use_container_width=True):
+                    if col_r.button("Reject", key=f"reject_{r['id']}", width='stretch'):
                         update_request_status(r["id"], "REJECTED",
                                               f"Prototype rejected by {user['name']}")
                         st.warning("Prototype rejected.")
@@ -670,7 +670,7 @@ def manufacturer_dashboard():
                     st.markdown(f"Machine: **{data.get('machine_type', 'N/A')}** | Qty: **{data.get('quantity', '?')}**")
                     if data.get("notes"):
                         st.markdown(f"Notes: {data['notes']}")
-                    if st.button("Accept Request", key=f"accept_{r['id']}", use_container_width=True):
+                    if st.button("Accept Request", key=f"accept_{r['id']}", width='stretch'):
                         update_request_status(r["id"], "ACCEPTED",
                                               f"Accepted by {user['name']}")
                         st.success(f"Request `{short_id}...` accepted!")
@@ -688,7 +688,7 @@ def manufacturer_dashboard():
                 st.warning("No accepted machine orders yet. Accept a customer request first.")
                 machine_ref = ""
             specs = st.text_area("Specifications")
-            submitted = st.form_submit_button("Send Design Request", use_container_width=True)
+            submitted = st.form_submit_button("Send Design Request", width='stretch')
 
             if submitted:
                 if not machine_ref:
@@ -735,7 +735,7 @@ def manufacturer_dashboard():
                                     key=f"supply_part_qty_{machine_ref}_{i}")
                 parts.append({"name": name, "quantity": qty})
 
-            submitted = st.form_submit_button("Send Supply Request", use_container_width=True)
+            submitted = st.form_submit_button("Send Supply Request", width='stretch')
             if submitted:
                 valid_parts = [p for p in parts if p["name"].strip()]
                 if not machine_ref:
@@ -761,7 +761,7 @@ def manufacturer_dashboard():
             origin = c1.text_input("Origin")
             destination = c2.text_input("Destination")
             conditions = st.text_input("Shipping Conditions (optional)")
-            submitted = st.form_submit_button("Request Transport", use_container_width=True)
+            submitted = st.form_submit_button("Request Transport", width='stretch')
 
             if submitted:
                 if not cargo or not origin or not destination:
@@ -793,7 +793,7 @@ def manufacturer_dashboard():
                 st.warning("No accepted machine orders yet. Accept a customer request first.")
                 machine_ref = ""
             description = st.text_area("Prototype Details / Notes")
-            submitted = st.form_submit_button("Send Prototype", use_container_width=True)
+            submitted = st.form_submit_button("Send Prototype", width='stretch')
 
             if submitted:
                 if not machine_ref:
@@ -829,7 +829,7 @@ def manufacturer_dashboard():
                     data = r.get("data", {})
                     for k, v in data.items():
                         st.markdown(f"- **{k}:** {v}")
-                    if st.button("Acknowledge Receipt", key=f"ack_{r['id']}", use_container_width=True):
+                    if st.button("Acknowledge Receipt", key=f"ack_{r['id']}", width='stretch'):
                         update_request_status(r["id"], "COMPLETED",
                                               f"Acknowledged by {user['name']}")
                         st.success(f"{label} acknowledged!")
@@ -898,7 +898,7 @@ def designer_dashboard():
                 material = c3.text_input(f"Part {i+1} Material", key=f"bom_mat_{i}")
                 bom.append({"name": name, "quantity": qty, "material": material})
 
-            submitted = st.form_submit_button("Send Design + BOM", use_container_width=True)
+            submitted = st.form_submit_button("Send Design + BOM", width='stretch')
             if submitted:
                 valid_bom = [b for b in bom if b["name"].strip()]
                 if not valid_bom:
@@ -1004,7 +1004,7 @@ def supplier_dashboard():
                                     key=f"send_part_qty_{request_ref}_{i}")
                 parts.append({"name": name, "quantity": qty})
 
-            submitted = st.form_submit_button("Dispatch Supplies", use_container_width=True)
+            submitted = st.form_submit_button("Dispatch Supplies", width='stretch')
             if submitted:
                 valid_parts = [p for p in parts if p["name"].strip()]
                 if not valid_parts or not request_ref:
@@ -1045,7 +1045,7 @@ def supplier_dashboard():
             origin = c1.text_input("Origin", key="sup_origin")
             destination = c2.text_input("Destination", key="sup_dest")
             conditions = st.text_input("Shipping Conditions (optional)", key="sup_cond")
-            submitted = st.form_submit_button("Request Transport", use_container_width=True)
+            submitted = st.form_submit_button("Request Transport", width='stretch')
 
             if submitted:
                 if not cargo or not origin or not destination:
@@ -1109,7 +1109,7 @@ def transporter_dashboard():
                 value=date.today() + timedelta(days=3),
                 min_value=date.today(),
             )
-            submitted = st.form_submit_button("Confirm Shipment", use_container_width=True)
+            submitted = st.form_submit_button("Confirm Shipment", width='stretch')
 
             if submitted:
                 if not request_ref:
@@ -1194,7 +1194,7 @@ def warehouse_dashboard():
             quantity = c1.text_input("Quantity", key=f"wh_qty_{ship_key}")
             location = c2.text_input("Storage Location", placeholder="e.g. Bay A-12",
                                      key=f"wh_loc_{ship_key}")
-            submitted = st.form_submit_button("Record Receipt", use_container_width=True)
+            submitted = st.form_submit_button("Record Receipt", width='stretch')
 
             if submitted:
                 if not cargo or not quantity or not location:
