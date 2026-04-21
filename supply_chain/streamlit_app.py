@@ -36,6 +36,8 @@ from xml_handler import (
     create_transportation_request,
     create_shipment_confirmation,
     create_warehouse_receipt,
+    create_quote,
+    create_dispatch_to_customer,
 )
 from data_manager import (
     add_request,
@@ -212,9 +214,9 @@ def show_request_card(r: dict):
 
 
 TRANSACTION_TYPES = [
-    "REQUEST_MACHINE", "REQUEST_PROTOTYPE", "REQUEST_DESIGN", "SEND_DESIGN",
-    "REQUEST_SUPPLY", "SEND_SUPPLY", "REQUEST_TRANSPORTATION",
-    "CONFIRM_SHIPMENT", "WAREHOUSE_RECEIPT",
+    "REQUEST_MACHINE", "QUOTE", "REQUEST_PROTOTYPE", "REQUEST_DESIGN",
+    "SEND_DESIGN", "REQUEST_SUPPLY", "SEND_SUPPLY", "REQUEST_TRANSPORTATION",
+    "CONFIRM_SHIPMENT", "WAREHOUSE_RECEIPT", "DISPATCH_TO_CUSTOMER",
 ]
 
 
@@ -528,10 +530,14 @@ def customer_dashboard():
 
     pending_protos = sum(1 for r in get_requests_for_role("Customer")
                          if r["type"] == "REQUEST_PROTOTYPE" and r["status"] == "PENDING")
+    pending_quotes = sum(1 for r in get_requests_for_role("Customer")
+                         if r["type"] == "QUOTE" and r["status"] == "PENDING")
     approve_label = f"Approve / Reject Prototype ({pending_protos})" if pending_protos else "Approve / Reject Prototype"
+    quote_label = f"Review Quote ({pending_quotes})" if pending_quotes else "Review Quote"
 
     tabs = st.tabs([
         "Request Machine",
+        quote_label,
         "Request Prototype",
         approve_label,
         "My Requests",
@@ -561,8 +567,41 @@ def customer_dashboard():
                                 path, block.index)
                     st.success(f"Machine request submitted!  \nRequest ID: `{rid[:8]}...`  |  Block #{block.index}")
 
-    # ── Tab 2: Request Prototype ────────────────────────────────────────
+    # ── Tab 2: Review Quote ─────────────────────────────────────────────
     with tabs[1]:
+        st.subheader("Quotes from Manufacturer")
+        quotes = [r for r in get_requests_for_role("Customer") if r["type"] == "QUOTE"]
+        if not quotes:
+            st.info("No quotes received yet.")
+        else:
+            for r in quotes:
+                short_id = r["id"][:8]
+                data = r.get("data", {})
+                with st.container(border=True):
+                    st.markdown(f"**Quote** `{short_id}...` from **{r['from_user']}**  —  {status_badge(r['status'])}")
+                    if data.get("machine_ref"):
+                        st.markdown(f"Machine: **{data['machine_ref']}**")
+                    if data.get("estimated_price"):
+                        st.markdown(f"Estimated Price: **{data['estimated_price']}**")
+                    if data.get("lead_time_days"):
+                        st.markdown(f"Lead Time: **{data['lead_time_days']} days**")
+                    if data.get("notes"):
+                        st.markdown(f"Notes: {data['notes']}")
+                    if r["status"] == "PENDING":
+                        col_a, col_r = st.columns(2)
+                        if col_a.button("Accept Quote", key=f"qaccept_{r['id']}", width='stretch'):
+                            update_request_status(r["id"], "ACCEPTED",
+                                                  f"Quote accepted by {user['name']}")
+                            st.success("Quote accepted — production can begin!")
+                            st.rerun()
+                        if col_r.button("Reject Quote", key=f"qreject_{r['id']}", width='stretch'):
+                            update_request_status(r["id"], "REJECTED",
+                                                  f"Quote rejected by {user['name']}")
+                            st.warning("Quote rejected.")
+                            st.rerun()
+
+    # ── Tab 3: Request Prototype ────────────────────────────────────────
+    with tabs[2]:
         st.subheader("Request Prototype Review")
         proto_opts = get_machine_options(username=user["username"])
         with st.form("request_prototype_form"):
@@ -589,8 +628,8 @@ def customer_dashboard():
                                 path, block.index)
                     st.success(f"Prototype review requested!  Block #{block.index}")
 
-    # ── Tab 3: Approve / Reject Prototype ───────────────────────────────
-    with tabs[2]:
+    # ── Tab 4: Approve / Reject Prototype ───────────────────────────────
+    with tabs[3]:
         st.subheader("Incoming Prototypes")
         protos = [r for r in get_requests_for_role("Customer")
                   if r["type"] == "REQUEST_PROTOTYPE" and r["status"] == "PENDING"]
@@ -623,13 +662,13 @@ def customer_dashboard():
                         st.warning("Prototype rejected.")
                         st.rerun()
 
-    # ── Tab 4: My Requests ──────────────────────────────────────────────
-    with tabs[3]:
+    # ── Tab 5: My Requests ──────────────────────────────────────────────
+    with tabs[4]:
         st.subheader("My Requests")
         show_request_list(get_requests_by_user(user["username"]))
 
-    # ── Tab 5: Blockchain ───────────────────────────────────────────────
-    with tabs[4]:
+    # ── Tab 6: Blockchain ───────────────────────────────────────────────
+    with tabs[5]:
         show_blockchain_viewer()
 
 
@@ -649,6 +688,7 @@ def manufacturer_dashboard():
 
     tabs = st.tabs([
         machines_label,
+        "Send Quote",
         "Request Design",
         "Request Supply",
         "Request Transportation",
@@ -679,8 +719,49 @@ def manufacturer_dashboard():
                         st.success(f"Request `{short_id}...` accepted!")
                         st.rerun()
 
-    # ── Tab 2: Request Design ───────────────────────────────────────────
+    # ── Tab 2: Send Quote ───────────────────────────────────────────────
     with tabs[1]:
+        st.subheader("Send Price Quote to Customer")
+        quote_opts = get_machine_options()
+        sent_quotes = [r for r in get_all_requests()
+                       if r["type"] == "QUOTE" and r["from_user"] == user["username"]]
+        if sent_quotes:
+            st.markdown("**Quote Status:**")
+            for q in sent_quotes:
+                st.markdown(f"- `{q['id'][:8]}...` — {status_badge(q['status'])} — {q['data'].get('machine_ref','')}")
+            st.markdown("---")
+        with st.form("send_quote_form"):
+            if quote_opts:
+                selected_label = st.selectbox("Machine Reference", list(quote_opts.keys()),
+                                              key="quote_machine_ref")
+                machine_ref = quote_opts[selected_label]
+            else:
+                st.warning("No accepted machine orders yet. Accept a customer request first.")
+                machine_ref = ""
+            c1, c2 = st.columns(2)
+            estimated_price = c1.text_input("Estimated Price", placeholder="e.g. $45,000")
+            lead_time_days  = c2.text_input("Lead Time (days)", placeholder="e.g. 30")
+            notes = st.text_area("Additional Notes (optional)")
+            submitted = st.form_submit_button("Send Quote", width='stretch')
+
+            if submitted:
+                if not machine_ref or not estimated_price or not lead_time_days:
+                    st.error("Machine reference, price, and lead time are required.")
+                else:
+                    bc = get_bc()
+                    rid, xml, path = create_quote(
+                        user["username"], machine_ref, estimated_price, lead_time_days, notes)
+                    block = bc.add_block(xml)
+                    add_request(rid, "QUOTE",
+                                user["username"], "Manufacturer", "Customer",
+                                {"machine_ref": machine_ref, "estimated_price": estimated_price,
+                                 "lead_time_days": lead_time_days, "notes": notes},
+                                path, block.index)
+                    st.success(f"Quote sent to Customer!  Block #{block.index}")
+                    st.rerun()
+
+    # ── Tab 3: Request Design ───────────────────────────────────────────
+    with tabs[2]:
         st.subheader("Request Design from Designer")
         design_opts = get_machine_options()
         with st.form("request_design_form"):
@@ -706,8 +787,8 @@ def manufacturer_dashboard():
                                 path, block.index)
                     st.success(f"Design request sent!  Request ID: `{rid[:8]}...`  |  Block #{block.index}")
 
-    # ── Tab 3: Request Supply ───────────────────────────────────────────
-    with tabs[2]:
+    # ── Tab 4: Request Supply ───────────────────────────────────────────
+    with tabs[3]:
         st.subheader("Request Supply from Supplier")
         supply_opts = get_machine_options()
         if supply_opts:
@@ -755,8 +836,8 @@ def manufacturer_dashboard():
                                 path, block.index)
                     st.success(f"Supply request sent!  Request ID: `{rid[:8]}...`  |  Block #{block.index}")
 
-    # ── Tab 4: Request Transportation ───────────────────────────────────
-    with tabs[3]:
+    # ── Tab 5: Request Transportation ───────────────────────────────────
+    with tabs[4]:
         st.subheader("Request Transportation")
         with st.form("mfr_transport_form"):
             cargo = st.text_input("Cargo Description")
@@ -780,8 +861,8 @@ def manufacturer_dashboard():
                                 path, block.index)
                     st.success(f"Transport request sent!  Request ID: `{rid[:8]}...`  |  Block #{block.index}")
 
-    # ── Tab 5: Send Prototype ───────────────────────────────────────────
-    with tabs[4]:
+    # ── Tab 6: Send Prototype ───────────────────────────────────────────
+    with tabs[5]:
         st.subheader("Send Prototype to Customer")
         _proto_img = _find_machine_image("cnc_machine")
         if _proto_img:
@@ -812,8 +893,8 @@ def manufacturer_dashboard():
                                 path, block.index)
                     st.success(f"Prototype sent to Customer for approval!  Block #{block.index}")
 
-    # ── Tab 6: All Incoming ─────────────────────────────────────────────
-    with tabs[5]:
+    # ── Tab 7: All Incoming ─────────────────────────────────────────────
+    with tabs[6]:
         st.subheader("All Incoming Requests")
         incoming = get_requests_for_role("Manufacturer")
 
@@ -845,8 +926,8 @@ def manufacturer_dashboard():
         elif not acknowledgeable:
             st.info("No incoming requests.")
 
-    # ── Tab 7: Blockchain ───────────────────────────────────────────────
-    with tabs[6]:
+    # ── Tab 8: Blockchain ───────────────────────────────────────────────
+    with tabs[7]:
         show_blockchain_viewer()
 
 
@@ -1156,6 +1237,7 @@ def warehouse_dashboard():
     tabs = st.tabs([
         incoming_label,
         "Record Receipt",
+        "Dispatch to Customer",
         "Warehouse Receipts",
         "Blockchain Ledger",
     ])
@@ -1229,14 +1311,59 @@ def warehouse_dashboard():
                     st.success(f"Warehouse receipt recorded!  Block #{block.index}")
                     st.rerun()
 
-    # ── Tab 3: View Receipts ────────────────────────────────────────────
+    # ── Tab 3: Dispatch to Customer ─────────────────────────────────────
     with tabs[2]:
+        st.subheader("Dispatch Goods to Customer")
+
+        stored_receipts = [r for r in get_all_requests()
+                           if r["type"] == "WAREHOUSE_RECEIPT"
+                           and r["status"] == "COMPLETED"]
+        receipt_opts = {f"#{r['id'][:8]} · {r.get('data', {}).get('cargo', 'cargo')[:40]}": r
+                        for r in stored_receipts}
+
+        if not receipt_opts:
+            st.info("No stored goods available for dispatch. Record a warehouse receipt first.")
+        else:
+            with st.form("dispatch_customer_form"):
+                selected_receipt_label = st.selectbox(
+                    "Select Stored Goods (Warehouse Receipt)",
+                    list(receipt_opts.keys()),
+                    key="dispatch_receipt_pick",
+                )
+                selected_receipt = receipt_opts[selected_receipt_label]
+                default_cargo = selected_receipt.get("data", {}).get("cargo", "")
+
+                cargo = st.text_input("Cargo Description", value=default_cargo)
+                c1, c2 = st.columns(2)
+                quantity = c1.text_input("Quantity")
+                customer_ref = c2.text_input("Customer Reference", placeholder="e.g. customer1")
+                notes = st.text_area("Dispatch Notes", placeholder="Any special handling instructions")
+                submitted = st.form_submit_button("Dispatch to Customer", width='stretch')
+
+                if submitted:
+                    if not cargo or not quantity or not customer_ref:
+                        st.error("Cargo, quantity, and customer reference are required.")
+                    else:
+                        bc = get_bc()
+                        rid, xml, path = create_dispatch_to_customer(
+                            user["username"], cargo, quantity, customer_ref, notes)
+                        block = bc.add_block(xml)
+                        add_request(rid, "DISPATCH_TO_CUSTOMER",
+                                    user["username"], "Warehouse", "Customer",
+                                    {"cargo": cargo, "quantity": quantity,
+                                     "customer_ref": customer_ref, "notes": notes},
+                                    path, block.index)
+                        st.success(f"Goods dispatched to customer!  Block #{block.index}")
+                        st.rerun()
+
+    # ── Tab 4: View Receipts ────────────────────────────────────────────
+    with tabs[3]:
         st.subheader("All Warehouse Receipts")
         receipts = [r for r in get_all_requests() if r["type"] == "WAREHOUSE_RECEIPT"]
         show_request_list(receipts, "No warehouse receipts found.")
 
-    # ── Tab 4: Blockchain ───────────────────────────────────────────────
-    with tabs[3]:
+    # ── Tab 5: Blockchain ───────────────────────────────────────────────
+    with tabs[4]:
         show_blockchain_viewer()
 
 

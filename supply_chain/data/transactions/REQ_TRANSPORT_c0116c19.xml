@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Transaction>
   <Header>
-    <TransactionID>994451f8-6f8e-45fe-ae2a-f71a858d9459</TransactionID>
+    <TransactionID>c0116c19-a1f3-4bf4-b0f5-afc03d43e68b</TransactionID>
     <Type>REQUEST_TRANSPORTATION</Type>
     <FromUser>supplier1</FromUser>
     <FromRole>Supplier</FromRole>
     <ToRole>Transporter</ToRole>
-    <Timestamp>2026-04-20 13:16:42.513082</Timestamp>
+    <Timestamp>2026-04-20 20:24:23.212705</Timestamp>
   </Header>
   <Body>
-    <CargoDescription>2 steel frames</CargoDescription>
-    <Origin>warehoouse</Origin>
-    <Destination>manufacturer</Destination>
+    <CargoDescription>Supplies from dispatch #dee9a4b7: 1x steel frame</CargoDescription>
+    <Origin>supplier HQ</Origin>
+    <Destination>Warehouse</Destination>
     <ShippingConditions />
     <Status>PENDING</Status>
   </Body>

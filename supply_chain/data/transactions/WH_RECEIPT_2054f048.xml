@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Transaction>
+  <Header>
+    <TransactionID>2054f048-5df8-4a7a-95b4-875d90c28e8c</TransactionID>
+    <Type>WAREHOUSE_RECEIPT</Type>
+    <FromUser>warehouse1</FromUser>
+    <FromRole>Warehouse</FromRole>
+    <ToRole>All</ToRole>
+    <Timestamp>2026-04-20 20:25:49.705331</Timestamp>
+  </Header>
+  <Body>
+    <Cargo>Supplies from dispatch #dee9a4b7: 1x steel frame</Cargo>
+    <Quantity>1</Quantity>
+    <StorageLocation>BAY A-12</StorageLocation>
+    <ReceiptNumber>WH-01274C</ReceiptNumber>
+    <Status>STORED</Status>
+  </Body>
+</Transaction>

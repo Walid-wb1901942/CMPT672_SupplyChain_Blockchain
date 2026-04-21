@@ -267,11 +267,12 @@ Every transaction XML includes the same header fields:
 
 ### Transaction Types
 
-There are 9 transaction types, each representing one step in the supply chain:
+There are 11 transaction types, each representing one step in the supply chain:
 
 | Type | Direction | Triggered By |
 |---|---|---|
 | `REQUEST_MACHINE` | Customer → Manufacturer | Customer submits a machine order |
+| `QUOTE` | Manufacturer → Customer | Manufacturer sends a price quote |
 | `REQUEST_PROTOTYPE` | Customer ↔ Manufacturer | Either party requests/sends a prototype |
 | `REQUEST_DESIGN` | Manufacturer → Designer | Manufacturer asks for a design |
 | `SEND_DESIGN` | Designer → Manufacturer | Designer returns design + Bill of Materials |
@@ -280,6 +281,7 @@ There are 9 transaction types, each representing one step in the supply chain:
 | `REQUEST_TRANSPORTATION` | Supplier/Manufacturer → Transporter | Either party requests shipping |
 | `CONFIRM_SHIPMENT` | Transporter → All | Transporter confirms cargo is in transit |
 | `WAREHOUSE_RECEIPT` | Warehouse → All | Warehouse logs arrival of goods |
+| `DISPATCH_TO_CUSTOMER` | Warehouse → Customer | Warehouse dispatches stored goods to customer |
 
 ### Example: Machine Request XML
 
@@ -454,24 +456,27 @@ Every dashboard includes a **Blockchain Ledger** tab showing:
 
 ## 9. Full End-to-End Example
 
-Here is the complete lifecycle of one machine order through all 12 steps, and what happens inside the system at each step:
+Here is the complete lifecycle of one machine order through all steps, and what happens inside the system at each step:
 
 | Step | Actor | Action | Blockchain Event |
 |---|---|---|---|
 | 1 | Customer | Requests a CNC Milling Machine | Block #1 added: `REQUEST_MACHINE` XML |
 | 2 | Manufacturer | Accepts the order | Request board status updated to ACCEPTED (no new block — status changes are off-chain) |
-| 3 | Manufacturer | Requests a design from Designer | Block #2 added: `REQUEST_DESIGN` XML |
-| 4 | Designer | Sends design + Bill of Materials | Block #3 added: `SEND_DESIGN` XML with BOM |
-| 5 | Manufacturer | Requests parts from Supplier | Block #4 added: `REQUEST_SUPPLY` XML |
-| 6 | Supplier | Dispatches parts with invoice numbers | Block #5 added: `SEND_SUPPLY` XML (auto-generated invoice numbers embedded) |
-| 7 | Supplier | Requests transportation | Block #6 added: `REQUEST_TRANSPORTATION` XML |
-| 8 | Transporter | Confirms shipment (auto-generates tracking number) | Block #7 added: `CONFIRM_SHIPMENT` XML |
-| 9 | Manufacturer | Sends prototype to Customer | Block #8 added: `REQUEST_PROTOTYPE` XML |
-| 10 | Customer | Approves prototype | Request board status updated to COMPLETED |
+| 3 | Manufacturer | Sends a price quote to Customer | Block #2 added: `QUOTE` XML (auto-generated quote number) |
+| 4 | Customer | Accepts the quote | Request board status updated to ACCEPTED |
+| 5 | Manufacturer | Requests a design from Designer | Block #3 added: `REQUEST_DESIGN` XML |
+| 6 | Designer | Sends design + Bill of Materials | Block #4 added: `SEND_DESIGN` XML with BOM |
+| 7 | Manufacturer | Requests parts from Supplier | Block #5 added: `REQUEST_SUPPLY` XML |
+| 8 | Supplier | Dispatches parts with invoice numbers | Block #6 added: `SEND_SUPPLY` XML (auto-generated invoice numbers embedded) |
+| 9 | Supplier | Requests transportation | Block #7 added: `REQUEST_TRANSPORTATION` XML |
+| 10 | Transporter | Confirms shipment (auto-generates tracking number) | Block #8 added: `CONFIRM_SHIPMENT` XML |
 | 11 | Warehouse | Records arrival of goods | Block #9 added: `WAREHOUSE_RECEIPT` XML |
-| 12 | Anyone | Views Blockchain Ledger | All 10 blocks (Genesis + 9 transactions) displayed; integrity = Valid |
+| 12 | Warehouse | Dispatches stored goods to Customer | Block #10 added: `DISPATCH_TO_CUSTOMER` XML (auto-generated dispatch number) |
+| 13 | Manufacturer | Sends prototype to Customer | Block #11 added: `REQUEST_PROTOTYPE` XML |
+| 14 | Customer | Approves prototype | Request board status updated to COMPLETED |
+| 15 | Anyone | Views Blockchain Ledger | All 12 blocks (Genesis + 11 transactions) displayed; integrity = Valid |
 
-At the end, the blockchain contains 10 blocks. Each one is permanently linked to the previous, forming a complete, tamper-evident audit trail of the entire supply chain event.
+At the end, the blockchain contains 12 blocks. Each one is permanently linked to the previous, forming a complete, tamper-evident audit trail of the entire supply chain event.
 
 ---
 
@@ -516,3 +521,5 @@ At the end, the blockchain contains 10 blocks. Each one is permanently linked to
 | **Append-Only** | Data structure property where records can only be added, never removed or changed |
 | **Invoice Number** | Auto-generated identifier (e.g. `INV-A3F9C2`) attached to each part dispatched by the Supplier |
 | **Tracking Number** | Auto-generated identifier (e.g. `TRK-7D2E5F8B`) assigned by the Transporter when confirming a shipment |
+| **Quote Number** | Auto-generated identifier (e.g. `QT-A3F2C1`) assigned to a price quote sent by the Manufacturer |
+| **Dispatch Number** | Auto-generated identifier (e.g. `DISP-B7E3A2`) assigned when the Warehouse dispatches goods to the Customer |

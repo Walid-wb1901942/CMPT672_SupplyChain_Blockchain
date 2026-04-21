@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Transaction>
   <Header>
-    <TransactionID>431e43c7-cc21-40b6-bc65-70213dfbe46c</TransactionID>
+    <TransactionID>dee9a4b7-fa18-4457-b15f-6a6f8db24165</TransactionID>
     <Type>SEND_SUPPLY</Type>
     <FromUser>supplier1</FromUser>
     <FromRole>Supplier</FromRole>
     <ToRole>Manufacturer</ToRole>
-    <Timestamp>2026-04-20 13:15:37.346064</Timestamp>
+    <Timestamp>2026-04-20 20:24:11.987432</Timestamp>
   </Header>
   <Body>
-    <RequestReference>fbd9d531-3973-4b4f-b374-4cd48a9b43d8</RequestReference>
+    <RequestReference>42c42e6b-bcf4-4861-89f9-0fdffaef0e4f</RequestReference>
     <PartsSent>
       <Part>
         <PartName>steel frame</PartName>
-        <Quantity>2</Quantity>
-        <InvoiceNumber>INV-422E0B</InvoiceNumber>
+        <Quantity>1</Quantity>
+        <InvoiceNumber>INV-046AC5</InvoiceNumber>
       </Part>
     </PartsSent>
     <Status>DISPATCHED</Status>

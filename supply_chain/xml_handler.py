@@ -5,6 +5,7 @@ Generates and saves XML documents for every supply-chain transaction type.
 
 Transaction types
   REQUEST_MACHINE        Customer  → Manufacturer
+  QUOTE                  Manufacturer → Customer
   REQUEST_PROTOTYPE      Customer/Manufacturer ↔ Manufacturer/Customer
   REQUEST_DESIGN         Manufacturer → Designer
   SEND_DESIGN            Designer   → Manufacturer
@@ -13,6 +14,7 @@ Transaction types
   REQUEST_TRANSPORTATION Supplier/Manufacturer → Transporter
   CONFIRM_SHIPMENT       Transporter → All
   WAREHOUSE_RECEIPT      Warehouse  → All
+  DISPATCH_TO_CUSTOMER   Warehouse  → Customer
 
 Each generator returns (request_id, xml_string, saved_file_path).
 ─────────────────────────────────────────────────────────────────────────────
@@ -243,4 +245,42 @@ def create_warehouse_receipt(from_user: str, cargo: str,
     SubElement(body, "Status").text          = "STORED"
     xml  = _pretty(root)
     path = _save(xml, f"WH_RECEIPT_{rid[:8]}.xml")
+    return rid, xml, path
+
+
+def create_quote(from_user: str, machine_ref: str, estimated_price: str,
+                 lead_time_days: str, notes: str = "",
+                 request_id: str = None):
+    """Manufacturer → Customer: send a price quote for a machine order."""
+    rid  = request_id or _new_id()
+    root = Element("Transaction")
+    _add_header(root, "QUOTE", from_user, "Manufacturer", "Customer", rid)
+    body = SubElement(root, "Body")
+    SubElement(body, "MachineReference").text = machine_ref
+    SubElement(body, "EstimatedPrice").text   = estimated_price
+    SubElement(body, "LeadTimeDays").text     = str(lead_time_days)
+    SubElement(body, "Notes").text            = notes
+    SubElement(body, "QuoteNumber").text      = f"QT-{uuid.uuid4().hex[:6].upper()}"
+    SubElement(body, "Status").text           = "PENDING"
+    xml  = _pretty(root)
+    path = _save(xml, f"QUOTE_{rid[:8]}.xml")
+    return rid, xml, path
+
+
+def create_dispatch_to_customer(from_user: str, cargo: str, quantity: str,
+                                customer_ref: str, notes: str = "",
+                                request_id: str = None):
+    """Warehouse → Customer: dispatch stored goods to the customer."""
+    rid  = request_id or _new_id()
+    root = Element("Transaction")
+    _add_header(root, "DISPATCH_TO_CUSTOMER", from_user, "Warehouse", "Customer", rid)
+    body = SubElement(root, "Body")
+    SubElement(body, "Cargo").text            = cargo
+    SubElement(body, "Quantity").text         = str(quantity)
+    SubElement(body, "CustomerReference").text = customer_ref
+    SubElement(body, "Notes").text            = notes
+    SubElement(body, "DispatchNumber").text   = f"DISP-{uuid.uuid4().hex[:6].upper()}"
+    SubElement(body, "Status").text           = "DISPATCHED"
+    xml  = _pretty(root)
+    path = _save(xml, f"DISPATCH_{rid[:8]}.xml")
     return rid, xml, path

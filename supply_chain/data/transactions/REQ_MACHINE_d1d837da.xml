@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Transaction>
   <Header>
-    <TransactionID>cfce3462-9759-454d-b308-651cbcc0d58f</TransactionID>
+    <TransactionID>d1d837da-9bfd-4154-b6f8-087b4a245d2d</TransactionID>
     <Type>REQUEST_MACHINE</Type>
     <FromUser>customer1</FromUser>
     <FromRole>Customer</FromRole>
     <ToRole>Manufacturer</ToRole>
-    <Timestamp>2026-04-20 16:05:06.557185</Timestamp>
+    <Timestamp>2026-04-20 20:23:17.807019</Timestamp>
   </Header>
   <Body>
-    <MachineType>cnc machine</MachineType>
+    <MachineType>CNC Machine</MachineType>
     <Quantity>1</Quantity>
     <SpecialNotes />
     <Status>PENDING</Status>

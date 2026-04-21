@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Transaction>
   <Header>
-    <TransactionID>fbd9d531-3973-4b4f-b374-4cd48a9b43d8</TransactionID>
+    <TransactionID>42c42e6b-bcf4-4861-89f9-0fdffaef0e4f</TransactionID>
     <Type>REQUEST_SUPPLY</Type>
     <FromUser>manufacturer1</FromUser>
     <FromRole>Manufacturer</FromRole>
     <ToRole>Supplier</ToRole>
-    <Timestamp>2026-04-20 13:15:00.554297</Timestamp>
+    <Timestamp>2026-04-20 20:23:33.259258</Timestamp>
   </Header>
   <Body>
-    <MachineReference>CNC Machine</MachineReference>
+    <MachineReference>CNC Machine [ref:d1d837da]</MachineReference>
     <RequestedParts>
       <Part>
         <PartName>steel frame</PartName>
-        <Quantity>2</Quantity>
+        <Quantity>1</Quantity>
       </Part>
     </RequestedParts>
     <Status>PENDING</Status>
